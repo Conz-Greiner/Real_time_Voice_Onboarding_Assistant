@@ -1,0 +1,2 @@
+vllm>=0.7.0
+# keep isolated from the backend venv - vLLM pins its own torch

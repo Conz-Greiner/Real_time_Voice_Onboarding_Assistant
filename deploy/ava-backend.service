@@ -1,0 +1,15 @@
+[Unit]
+Description=Ava voice agent - FastAPI backend
+After=network.target ava-vllm.service
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/opt/voice-agent
+ExecStart=/opt/voice-agent/scripts/start_backend.sh
+Restart=on-failure
+RestartSec=3
+Environment=VA_API_PORT=8001
+
+[Install]
+WantedBy=multi-user.target

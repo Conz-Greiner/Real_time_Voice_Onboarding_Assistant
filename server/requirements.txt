@@ -1,0 +1,29 @@
+# Backend requirements (Python 3.10+, tested on 3.12)
+# Install inside a dedicated venv - see scripts/install.sh.
+#
+# NOTE: heavy ML imports are lazy; only these packages are needed to BOOT the
+# app. torch is pulled in by kokoro (CUDA wheels come from PyPI on Linux).
+
+# --- API layer ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+orjson>=3.10.0
+numpy>=1.26.0
+aiosqlite>=0.20.0
+
+# --- LLM client (talks to vLLM's OpenAI-compatible API) ---
+openai>=1.55.0
+
+# --- Speech stack ---
+faster-whisper>=1.0.3
+silero-vad>=5.1.2
+kokoro>=0.9.4
+soundfile>=0.12.1
+torch>=2.4.0
+
+# --- GPU runtime libs for CTranslate2 (faster-whisper CUDA) ---
+# Loaded via LD_LIBRARY_PATH, see scripts/start_backend.sh.
+nvidia-cublas-cu12>=12.4.5.8
+nvidia-cudnn-cu12>=9.1.0.70

@@ -1,0 +1,27 @@
+# systemd units for production deployment.
+#
+# 1. Edit the WorkingDirectory/ExecStart paths below to match where you
+#    cloned the project (e.g. /opt/voice-agent).
+# 2. Copy to /etc/systemd/system/ and enable:
+#       sudo systemctl daemon-reload
+#       sudo systemctl enable --now ava-vllm
+#       sudo systemctl enable --now ava-backend
+
+[Unit]
+Description=Ava voice agent - vLLM LLM server
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/opt/voice-agent
+ExecStart=/opt/voice-agent/scripts/start_vllm.sh
+Restart=on-failure
+RestartSec=5
+# First model download can take a while; give it time.
+TimeoutStartSec=900
+Environment=VLLM_MODEL=Qwen/Qwen2.5-7B-Instruct
+Environment=VLLM_GPU_UTIL=0.55
+
+[Install]
+WantedBy=multi-user.target
