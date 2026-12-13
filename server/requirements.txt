@@ -14,6 +14,9 @@ numpy>=1.26.0
 aiosqlite>=0.20.0
 
 # --- LLM client (talks to vLLM's OpenAI-compatible API) ---
+# Compatible with openai 1.x (httpx) AND openai>=3 (httpx2 fork):
+# engines/llm.py builds its Timeout from whichever HTTP library the
+# installed SDK actually uses. Do NOT pin <2 unless you prefer 1.x.
 openai>=1.55.0
 
 # --- Speech stack ---

@@ -88,14 +88,30 @@ class LLMEngine:
         )
 
     def _timeout(self):
-        import httpx  # noqa: PLC0415
+        """Build a Timeout for whichever HTTP library the installed OpenAI
+        SDK is built on.
 
-        return httpx.Timeout(
-            connect=self.cfg.llm_connect_timeout_s,
-            read=self.cfg.llm_read_timeout_s,
-            write=5.0,
-            pool=self.cfg.llm_connect_timeout_s,
-        )
+        openai>=3 switched its HTTP layer to the ``httpx2`` fork and raises
+        ``TypeError: Invalid timeout: ... got <class 'httpx.Timeout'>`` when
+        handed a legacy ``httpx.Timeout`` object (and openai 1.x is the
+        mirror image). We ask the SDK which library *it* imported and build
+        that flavour; if detection ever fails we fall back to a plain float,
+        which every SDK version accepts.
+        """
+        try:
+            import openai._base_client as _obc  # noqa: PLC0415
+
+            httpx = getattr(_obc, "httpx2", None) or getattr(_obc, "httpx", None)
+            if httpx is not None:
+                return httpx.Timeout(
+                    connect=self.cfg.llm_connect_timeout_s,
+                    read=self.cfg.llm_read_timeout_s,
+                    write=5.0,
+                    pool=self.cfg.llm_connect_timeout_s,
+                )
+        except Exception:  # noqa: BLE001 - float fallback below always works
+            pass
+        return self.cfg.llm_read_timeout_s
 
     @property
     def loaded(self) -> bool:

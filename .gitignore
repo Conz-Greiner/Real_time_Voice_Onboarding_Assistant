@@ -1,8 +1,3 @@
-.idea/workspace.xml
-.idea/usage.statistics.xml
-.idea/shelf/
-.idea/dictionaries/
-.idea
 # Python
 __pycache__/
 *.py[cod]
@@ -22,7 +17,10 @@ node_modules/
 web/.next/
 web/out/
 web/next-env.d.ts.bak
+web/tsconfig.tsbuildinfo
 
 # OS
 .DS_Store
 *.log
+.idea
+.idea/*
