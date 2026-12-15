@@ -24,7 +24,7 @@ PY
 export LD_LIBRARY_PATH="${NV_LIBS}:${LD_LIBRARY_PATH:-}"
 
 export VA_API_HOST="${VA_API_HOST:-0.0.0.0}"
-export VA_API_PORT="${VA_API_PORT:-8002}"
+export VA_API_PORT="${VA_API_PORT:-8000}"
 
 echo "Starting voice backend on ${VA_API_HOST}:${VA_API_PORT}"
 cd server

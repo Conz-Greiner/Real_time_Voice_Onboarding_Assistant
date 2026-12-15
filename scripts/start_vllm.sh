@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 MODEL="${VLLM_MODEL:-ibm-granite/granite-4.2-3b}"
 PARSER="${VLLM_PARSER:-granite_toolcall_parser}"
 GPU_UTIL="${VLLM_GPU_UTIL:-0.55}"
-PORT="${VLLM_PORT:-8000}"
+PORT="${VLLM_PORT:-8010}"
 
 source .venv-vllm/bin/activate
 
