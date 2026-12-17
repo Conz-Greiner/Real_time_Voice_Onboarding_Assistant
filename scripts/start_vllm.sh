@@ -2,19 +2,19 @@
 # Start the vLLM OpenAI-compatible server.
 #
 # Env overrides:
-#   VLLM_MODEL    default ibm-granite/granite-4.2-3b
+#   VLLM_MODEL    default Qwen/Qwen2.5-7B-Instruct
 #   VLLM_GPU_UTIL default 0.55  (48GB: 0.55 | 24GB: 0.40 - leave room for
 #                                Whisper + Kokoro on the same GPU)
 #
 # Alternative model (Llama): set VLLM_MODEL=meta-llama/Llama-3.1-8B-Instruct
-# and VLLM_PARSER=granite_toolcall_parser
+# and VLLM_PARSER=llama3-json
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MODEL="${VLLM_MODEL:-ibm-granite/granite-4.2-3b}"
-PARSER="${VLLM_PARSER:-granite_toolcall_parser}"
+MODEL="${VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}"
+PARSER="${VLLM_PARSER:-hermes}"
 GPU_UTIL="${VLLM_GPU_UTIL:-0.55}"
-PORT="${VLLM_PORT:-8010}"
+PORT="${VLLM_PORT:-8000}"
 
 source .venv-vllm/bin/activate
 

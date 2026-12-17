@@ -30,6 +30,7 @@ from datetime import datetime, timezone
 from agent.orchestrator import TurnMetrics, TurnRunner
 from agent.tools import CallFlow
 from engines.vad import ByteRing, SileroVad
+from starlette.websockets import WebSocketDisconnect
 
 log = logging.getLogger("session")
 
@@ -108,8 +109,12 @@ class Session:
                         continue
                     if isinstance(control, dict):
                         await self._on_control(control)
-        except Exception as exc:  # noqa: BLE001 - includes WebSocketDisconnect
-            log.debug("session %s receive loop ended: %r", self.id, exc)
+        except WebSocketDisconnect:
+            log.debug("session %s client disconnected", self.id)
+        except Exception as exc:  # noqa: BLE001
+            # Loud on purpose: a crash here used to be swallowed at debug level
+            # while the client just saw the connection die (close code 1006).
+            log.warning("session %s receive loop crashed: %r", self.id, exc, exc_info=True)
         finally:
             if self._gen == gen:  # a newer connection took over? then skip
                 if self.turn_task is not None and not self.turn_task.done():

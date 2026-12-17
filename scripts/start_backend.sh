@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the voice backend (FastAPI + WebSocket) on port 8002.
+# Start the voice backend (FastAPI + WebSocket) on port 8001.
 #
 # The LD_LIBRARY_PATH dance exposes the pip-installed cuDNN/cuBLAS to
 # CTranslate2 (faster-whisper GPU mode). Without it you get:
@@ -24,7 +24,7 @@ PY
 export LD_LIBRARY_PATH="${NV_LIBS}:${LD_LIBRARY_PATH:-}"
 
 export VA_API_HOST="${VA_API_HOST:-0.0.0.0}"
-export VA_API_PORT="${VA_API_PORT:-8000}"
+export VA_API_PORT="${VA_API_PORT:-8001}"
 
 echo "Starting voice backend on ${VA_API_HOST}:${VA_API_PORT}"
 cd server

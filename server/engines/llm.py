@@ -142,7 +142,6 @@ class LLMEngine:
                 tool_choice="auto" if tools else None,
                 max_tokens=8,
                 temperature=0.0,
-                extra_body={"chat_template_kwargs": {"enable_thinking": False}},
             )
             log.info("LLM warmup done in %.0f ms", (time.perf_counter() - t0) * 1000)
         except Exception as exc:  # noqa: BLE001
@@ -174,7 +173,6 @@ class LLMEngine:
             temperature=self.cfg.llm_temperature,
             top_p=self.cfg.llm_top_p,
             presence_penalty=self.cfg.llm_presence_penalty,
-            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
         )
         try:
             async for chunk in stream:

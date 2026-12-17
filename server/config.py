@@ -31,12 +31,12 @@ class Settings(BaseSettings):
 
     # ------------------------------------------------- LLM (vLLM / OpenAI API)
     llm_base_url: str = "http://127.0.0.1:8000/v1"
-    llm_model: str = "ibm-granite/granite-4.2-3b"
+    llm_model: str = "Qwen/Qwen2.5-7B-Instruct"
     llm_api_key: str = "local-dev"
     llm_max_tokens: int = 160
-    llm_temperature: float = 1.0
-    llm_top_p: float = 0.95
-    llm_presence_penalty: float = 0.0
+    llm_temperature: float = 0.4
+    llm_top_p: float = 0.9
+    llm_presence_penalty: float = 0.3
     llm_max_tool_rounds: int = 4
     llm_connect_timeout_s: float = 2.0
     llm_read_timeout_s: float = 25.0

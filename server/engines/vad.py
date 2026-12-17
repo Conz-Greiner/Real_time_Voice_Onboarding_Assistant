@@ -233,7 +233,11 @@ class SileroVad:
         torch = self._torch
         with torch.no_grad():
             for frame in self.assembler.push(pcm):
-                prob = float(self._model(torch.from_numpy(frame)))
+                # silero-vad >= 5.1.2 requires the sample rate as a second
+                # argument: forward(x, sr). Calling model(frame) alone raises
+                # RuntimeError("forward() is missing value for argument 'sr'")
+                # and kills the session's receive loop on the first audio frame.
+                prob = float(self._model(torch.from_numpy(frame), self.cfg.mic_rate))
                 events.extend(self.tracker.feed(prob, start_debounce))
         return events
 
